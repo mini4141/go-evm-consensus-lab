@@ -26,3 +26,6 @@ One line per decision: date, decision, reason.
 - 2026-12-18: Log Analytics retention 30 days, the minimum for PerGB2018 (1 day is not available); daily cap 1 GB; deleted with the group.
 - 2026-12-18: Cloud crash drill deactivates node4's revision through `az rest` (the `containerapp` CLI extension is not installed; core `az` commands only). The new replica starts with empty ephemeral storage, so it catches up entirely from peers.
 - 2026-12-18: Chain snapshots are `GET /export` from node1 (concatenated RLP blocks, the `geth export` format), gzipped and uploaded to the Blob container `snapshots`.
+- 2026-12-18: Gossipsub direct peers for the static validator set (`pubsub.WithDirectPeers`): blocks are always pushed to every validator, no mesh grafting or prune backoff after a restart.
+- 2026-12-18: Fix found by the crash drill: a node one block behind dropped the next gossiped proposal while syncing, so it stayed one behind and only ever synced. Proposals up to two heights ahead are now buffered and become candidates when their parent is finalised (after restart, node4 decides 24 of 24 blocks in 30 s through Snowball, 0 by sync).
+- 2026-12-18: `/status` reports `gossipPeers` next to `peers`, and `synced_blocks_total` counts blocks taken from peers over `/sync/1`.

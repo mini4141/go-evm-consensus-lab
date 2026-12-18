@@ -36,7 +36,11 @@
    ],
    "fieldConfig": {
     "defaults": {
-     "unit": "none"
+     "unit": "none",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "green"
+     }
     },
     "overrides": []
    },
@@ -78,7 +82,11 @@
    ],
    "fieldConfig": {
     "defaults": {
-     "unit": "none"
+     "unit": "none",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "blue"
+     }
     },
     "overrides": []
    },

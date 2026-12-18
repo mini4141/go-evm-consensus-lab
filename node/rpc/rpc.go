@@ -46,7 +46,7 @@ func (s *Server) Handler() http.Handler {
 func (s *Server) status(w http.ResponseWriter, _ *http.Request) {
 	h := s.e.Head()
 	_ = json.NewEncoder(w).Encode(map[string]any{
-		"node": s.nodeID, "height": h.Number.Uint64(), "hash": h.Hash(), "stateRoot": h.Root, "peers": s.e.PeerCount(),
+		"node": s.nodeID, "height": h.Number.Uint64(), "hash": h.Hash(), "stateRoot": h.Root, "peers": s.e.PeerCount(), "gossipPeers": s.e.GossipPeers(),
 	})
 }
 

@@ -80,7 +80,15 @@ func New(ctx context.Context, cfg Config) (*Host, error) {
 	if err != nil {
 		return nil, err
 	}
-	ps, err := pubsub.NewGossipSub(ctx, h, pubsub.WithMaxMessageSize(maxMsg))
+	// The validator set is fixed, so every static peer is a gossipsub direct peer: messages are always
+	// pushed to it, with no mesh membership and no prune backoff after a restart.
+	var direct []peer.AddrInfo
+	for _, sp := range cfg.Peers {
+		if addr, err := ma.NewMultiaddr(fmt.Sprintf("/dns4/%s/tcp/%d", sp.Host, sp.Port)); err == nil {
+			direct = append(direct, peer.AddrInfo{ID: PeerIDFor(sp.ID), Addrs: []ma.Multiaddr{addr}})
+		}
+	}
+	ps, err := pubsub.NewGossipSub(ctx, h, pubsub.WithMaxMessageSize(maxMsg), pubsub.WithDirectPeers(direct))
 	if err != nil {
 		return nil, err
 	}
@@ -157,6 +165,9 @@ func (x *Host) Peers() []peer.ID {
 	}
 	return out
 }
+
+// GossipPeers counts the peers pubsub will exchange blocks with.
+func (x *Host) GossipPeers() int { return len(x.topics[TopicBlocks].ListPeers()) }
 
 func (x *Host) Publish(ctx context.Context, topic string, data []byte) error {
 	return x.topics[topic].Publish(ctx, data)

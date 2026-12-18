@@ -39,6 +39,7 @@ type Config struct {
 type Network interface {
 	Peers() []peer.ID
 	ValidatorOf(peer.ID) uint64
+	GossipPeers() int
 	Publish(ctx context.Context, topic string, data []byte) error
 	Request(ctx context.Context, p peer.ID, proto protocol.ID, req []byte) ([]byte, error)
 }
@@ -57,6 +58,7 @@ type Engine struct {
 	hashes  []common.Hash          // finalised hash by height
 	heights map[common.Hash]uint64 // finalised height by hash
 	cands   map[common.Hash]*exec.Result
+	future  map[uint64]*types.Block // gossiped blocks one or two heights ahead, kept while we catch up
 	sb      *Snowball
 	syncing atomic.Bool
 }
@@ -78,7 +80,8 @@ func New(cfg Config, ex *exec.Executor, st *store.Store, pool *mempool.Pool, all
 	}
 	ex.Register(g.Header())
 	e := &Engine{cfg: cfg, ex: ex, st: st, pool: pool, head: g.Header(), headAt: time.Now(),
-		hashes: []common.Hash{g.Hash()}, heights: map[common.Hash]uint64{g.Hash(): 0}, cands: map[common.Hash]*exec.Result{}}
+		hashes: []common.Hash{g.Hash()}, heights: map[common.Hash]uint64{g.Hash(): 0}, cands: map[common.Hash]*exec.Result{},
+		future: map[uint64]*types.Block{}}
 	top, ok, err := st.Head()
 	if err != nil {
 		return nil, err
@@ -118,6 +121,19 @@ func (e *Engine) advance(b *types.Block) {
 	e.headAt, e.round, e.sb = time.Now(), 0, nil
 	clear(e.cands)
 	metrics.Height.Set(float64(b.NumberU64()))
+	// A proposal that arrived while we were behind becomes a candidate as soon as its parent is our head.
+	next := b.NumberU64() + 1
+	for n := range e.future {
+		if n < next {
+			delete(e.future, n)
+		}
+	}
+	if fb, ok := e.future[next]; ok {
+		delete(e.future, next)
+		if fb.ParentHash() == b.Hash() {
+			e.tryCandidate(fb)
+		}
+	}
 }
 
 // Run drives proposing and sampling until ctx ends.
@@ -253,6 +269,9 @@ func (e *Engine) HandleBlock(from peer.ID, data []byte) {
 	e.mu.Lock()
 	next := e.head.Number.Uint64() + 1
 	if b.NumberU64() > next {
+		if b.NumberU64() <= next+2 {
+			e.future[b.NumberU64()] = b
+		}
 		e.mu.Unlock()
 		go e.syncFrom(context.Background(), from)
 		return
@@ -477,7 +496,9 @@ func (e *Engine) finalize(res *exec.Result, synced bool) {
 		e.pool.Prune(st.GetNonce)
 	}
 	fin := time.Now().UnixMilli() - int64(exec.ProposalTimeMs(b.Header()))
-	if !synced {
+	if synced {
+		metrics.SyncedBlocks.Inc()
+	} else {
 		metrics.FinalityMs.Observe(float64(fin))
 		metrics.LastFinalityMs.Set(float64(fin))
 	}
@@ -543,4 +564,5 @@ func (e *Engine) Executor() *exec.Executor                            { return e
 func (e *Engine) PendingNonce(a common.Address, stateNonce uint64) uint64 {
 	return e.pool.NextNonce(a, stateNonce)
 }
-func (e *Engine) PeerCount() int { return len(e.net.Peers()) }
+func (e *Engine) PeerCount() int   { return len(e.net.Peers()) }
+func (e *Engine) GossipPeers() int { return e.net.GossipPeers() }

@@ -45,6 +45,10 @@ When validator 4 is down, its heights get no proposal. After 4 s every node move
 
 A restarted node first **replays** the blocks in its own Pebble store through the EVM to rebuild the in-memory state (and checks each root). When a query answer or a gossiped block shows a peer ahead of it, it pulls finalised blocks over `/sync/1` (256 per request), re-executes each one and checks its root before committing. In the crash drill node 4 replays 132 local blocks and then fetches 25 more in about 0.2 s.
 
+## Gossip
+
+Blocks and transactions travel on gossipsub topics `blocks` and `txs`. Because the validator set is fixed, every static peer is a gossipsub **direct peer**: messages are always pushed to it, without mesh grafting or the prune backoff that would otherwise follow a restart. A proposal that arrives one or two heights early (for example while a restarted node is still syncing) is buffered and becomes a candidate as soon as its parent is finalised. Without that buffer the crash drill showed a restarted node staying exactly one block behind and only ever syncing.
+
 ## What this does not do
 
 - Byzantine nodes: an equivocating proposer or a lying responder is not handled beyond "the root must match on re-execution".

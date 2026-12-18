@@ -16,7 +16,8 @@ peers_log() {
 }
 
 if [ "$PHASE" = phase1 ]; then
-  OUT=$T LOGS=$L bash scripts/test-all.sh 2>&1 | tee "$L/test-all.txt"
+  # SKIP_TESTS=1 reuses a test-all run that already wrote into proof/phase1-local (its log in .local/test-all.log).
+  if [ "${SKIP_TESTS:-}" = 1 ]; then cp .local/test-all.log "$L/test-all.txt"; else OUT=$T LOGS=$L bash scripts/test-all.sh 2>&1 | tee "$L/test-all.txt"; fi
   { peers_log; echo; echo "# libp2p log lines (node1)"; docker logs evmlab-node1-1 2>&1 | grep -E '"msg":"(p2p up|peer connected|mdns peer connected)"' | head -12; } > "$L/peers.txt"
   cp "$T/integration-finality.txt" "$L/finality.txt"
   cp "$T/integration-crash.txt" "$L/crash-drill.txt"
@@ -28,10 +29,10 @@ if [ "$PHASE" = phase1 ]; then
   CI_URL=$(gh run list -R mini4141/go-evm-consensus-lab -b main -L 1 --json url -q '.[0].url' 2>/dev/null || true)
   cat > .local/shots.json <<JSON
 [
- {"name":"01-grafana-peers","url":"$GRAFANA/d/chain/evm-consensus-lab?orgId=1&from=now-10m&to=now&kiosk","wait":6000},
+ {"name":"01-grafana-peers","url":"$GRAFANA/d/chain/evm-consensus-lab?orgId=1&from=now-10m&to=now&kiosk","wait":8000,"viewportOnly":true},
  {"name":"02-grafana-finality","url":"$GRAFANA/d/chain/evm-consensus-lab?orgId=1&from=now-10m&to=now&viewPanel=panel-3&kiosk","wait":6000},
- {"name":"03-cast-receipts","text":"$L/finality.txt","title":"scripts/drill-finality.sh: 200 signed transfers with cast, receipts and state roots on all five nodes"},
- {"name":"04-gas-diff","text":"$L/gas-diff.txt","title":"forge snapshot --diff: VaultOptimized vs Vault (same tests)"}
+ {"name":"03-cast-receipts","text":"$(winpath "$ROOT")/$L/finality.txt","title":"scripts/drill-finality.sh: 200 signed transfers with cast, receipts and state roots on all five nodes"},
+ {"name":"04-gas-diff","text":"$(winpath "$ROOT")/$L/gas-diff.txt","title":"forge snapshot --diff: VaultOptimized vs Vault (same tests)"}
  $( [ -n "$CI_URL" ] && echo ",{\"name\":\"05-ci\",\"url\":\"$CI_URL\",\"wait\":3000}" )
 ]
 JSON
@@ -66,9 +67,9 @@ else
   GRAFANA=$(grep GRAFANA_URL .local/cloud.env | cut -d= -f2-)
   cat > .local/shots.json <<JSON
 [
- {"name":"01-cloud-grafana-finality","url":"$GRAFANA/d/chain/evm-consensus-lab?orgId=1&from=now-30m&to=now&kiosk","wait":8000},
- {"name":"02-cloud-cast-receipts","text":"$L/cloud-finality.txt","title":"Azure Container Apps: 200 signed transfers with cast, same state root on all five nodes"},
- {"name":"03-cloud-crash-drill","text":"$L/cloud-crash-drill.txt","title":"Azure Container Apps: node4 revision deactivated, finality continues, node4 catches up from peers"}
+ {"name":"01-cloud-grafana-finality","url":"$GRAFANA/d/chain/evm-consensus-lab?orgId=1&from=now-30m&to=now&kiosk","wait":10000,"viewportOnly":true},
+ {"name":"02-cloud-cast-receipts","text":"$(winpath "$ROOT")/$L/cloud-finality.txt","title":"Azure Container Apps: 200 signed transfers with cast, same state root on all five nodes"},
+ {"name":"03-cloud-crash-drill","text":"$(winpath "$ROOT")/$L/cloud-crash-drill.txt","title":"Azure Container Apps: node4 revision deactivated, finality continues, node4 catches up from peers"}
 ]
 JSON
 fi
