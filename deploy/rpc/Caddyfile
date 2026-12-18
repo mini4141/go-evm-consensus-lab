@@ -1,0 +1,28 @@
+# Public JSON-RPC on Container Apps: / goes to node1, /nodeN/ to node N (for the cross-node checks).
+:8080 {
+	handle_path /node2/* {
+		reverse_proxy http://node2 {
+			header_up Host {upstream_hostport}
+		}
+	}
+	handle_path /node3/* {
+		reverse_proxy http://node3 {
+			header_up Host {upstream_hostport}
+		}
+	}
+	handle_path /node4/* {
+		reverse_proxy http://node4 {
+			header_up Host {upstream_hostport}
+		}
+	}
+	handle_path /node5/* {
+		reverse_proxy http://node5 {
+			header_up Host {upstream_hostport}
+		}
+	}
+	handle {
+		reverse_proxy http://node1 {
+			header_up Host {upstream_hostport}
+		}
+	}
+}

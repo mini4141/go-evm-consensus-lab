@@ -1,0 +1,65 @@
+name: evmlab
+x-node: &node
+  build: ../node
+  image: evmlab/node:dev
+  labels: { project: go-evm-consensus-lab }
+  restart: unless-stopped
+  environment: &env
+    NODE_COUNT: "5"
+    CHAIN_ID: "424242"
+    GENESIS_ALLOC: ${GENESIS_ALLOC:?run scripts/dev-up.sh}
+    MDNS: "true"
+    BLOCK_INTERVAL: 1s
+    PROPOSER_TIMEOUT: 3s
+    SNOWBALL_K: "3"
+    SNOWBALL_ALPHA: "2"
+    SNOWBALL_BETA: "5"
+  healthcheck:
+    test: ["CMD", "/node", "-healthcheck"]
+    interval: 5s
+    retries: 20
+
+services:
+  node1:
+    <<: *node
+    environment: { <<: *env, NODE_ID: "1", PEERS: "2@node2:4001,3@node3:4001,4@node4:4001,5@node5:4001" }
+    volumes: [node1:/data]
+    ports: ["127.0.0.1:18545:8545"]
+  node2:
+    <<: *node
+    environment: { <<: *env, NODE_ID: "2", PEERS: "1@node1:4001,3@node3:4001,4@node4:4001,5@node5:4001" }
+    volumes: [node2:/data]
+    ports: ["127.0.0.1:18546:8545"]
+  node3:
+    <<: *node
+    environment: { <<: *env, NODE_ID: "3", PEERS: "1@node1:4001,2@node2:4001,4@node4:4001,5@node5:4001" }
+    volumes: [node3:/data]
+    ports: ["127.0.0.1:18547:8545"]
+  node4:
+    <<: *node
+    environment: { <<: *env, NODE_ID: "4", PEERS: "1@node1:4001,2@node2:4001,3@node3:4001,5@node5:4001" }
+    volumes: [node4:/data]
+    ports: ["127.0.0.1:18548:8545"]
+  node5:
+    <<: *node
+    environment: { <<: *env, NODE_ID: "5", PEERS: "1@node1:4001,2@node2:4001,3@node3:4001,4@node4:4001" }
+    volumes: [node5:/data]
+    ports: ["127.0.0.1:18549:8545"]
+  prometheus:
+    build: prometheus
+    image: evmlab/prometheus:dev
+    labels: { project: go-evm-consensus-lab }
+    ports: ["127.0.0.1:19090:9090"]
+  grafana:
+    build: grafana
+    image: evmlab/grafana:dev
+    labels: { project: go-evm-consensus-lab }
+    ports: ["127.0.0.1:13000:3000"]
+    depends_on: [prometheus]
+
+volumes:
+  node1: { labels: { project: go-evm-consensus-lab } }
+  node2: { labels: { project: go-evm-consensus-lab } }
+  node3: { labels: { project: go-evm-consensus-lab } }
+  node4: { labels: { project: go-evm-consensus-lab } }
+  node5: { labels: { project: go-evm-consensus-lab } }

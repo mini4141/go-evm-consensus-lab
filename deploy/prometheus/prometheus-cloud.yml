@@ -1,0 +1,11 @@
+# Container Apps: each node's HTTP ingress is internal and answers on port 80 at http://nodeN.
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: nodes
+    static_configs:
+      - targets: [node1:80, node2:80, node3:80, node4:80, node5:80]
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: '(node\d).*'
+        target_label: node

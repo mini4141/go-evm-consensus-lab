@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 2s
+scrape_configs:
+  - job_name: nodes
+    static_configs:
+      - targets: [node1:8545, node2:8545, node3:8545, node4:8545, node5:8545]
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: '(node\d).*'
+        target_label: node
