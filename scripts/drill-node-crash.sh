@@ -19,8 +19,8 @@ start_node4() {
 }
 # Locally the container logs are read directly; in the cloud Log Analytics lags by minutes, so
 # capture-proof.sh queries it afterwards and the drill reads node metrics instead.
-node4_log() { [ -n "${CLOUD_RPC:-}" ] || docker logs evmlab-node4-1 --since 3m 2>&1; }
-node5_log() { [ -n "${CLOUD_RPC:-}" ] || docker logs evmlab-node5-1 --since 3m 2>&1; }
+node4_log() { if [ -z "${CLOUD_RPC:-}" ]; then docker logs evmlab-node4-1 --since 3m 2>&1; fi; }
+node5_log() { if [ -z "${CLOUD_RPC:-}" ]; then docker logs evmlab-node5-1 --since 3m 2>&1; fi; }
 [ -n "${CLOUD_RPC:-}" ] && . scripts/azure-env.sh
 stop_node4
 echo "node4 stopped at $(date -u +%T)"
@@ -30,7 +30,7 @@ RPC_URL=$CHAIN_RPC_FOR_TOOLS tools bash /scripts/in-tools/transfers.sh 100
 wait_same 30 1 2 3 5
 t1=$(timeouts)
 echo "proposer timeouts while node4 was down (its turns, taken over by the round-1 proposer): $((t1 - t0))"
-node5_log | grep '"msg":"proposed"' | grep '"round":1' | tail -2
+node5_log | grep '"msg":"proposed"' | grep '"round":1' | tail -2 || true
 echo "peers seen by node1 with node4 down: $(status "${NODE_URLS[0]}" | field peers)"
 start_node4
 echo "node4 restarted at $(date -u +%T)"
@@ -38,6 +38,6 @@ for _ in $(seq 180); do [ -n "$(status "${NODE_URLS[3]}" | field height)" ] && b
 sleep 3
 wait_same 120 1 2 3 4 5 || { echo "RESULT: FAIL (node4 did not catch up)"; exit 1; }
 echo "node4 log after restart:"
-node4_log | grep -E '"msg":"(replayed local chain|caught up from peer|node started)"' | tail -4
+node4_log | grep -E '"msg":"(replayed local chain|caught up from peer|node started)"' | tail -4 || true
 echo "node4 metrics: height=$(metric "${NODE_URLS[3]}" height) synced_blocks_total=$(metric "${NODE_URLS[3]}" synced_blocks_total) peers=$(metric "${NODE_URLS[3]}" peers)"
 echo "RESULT: PASS (finality continued with node4 down; node4 caught up to the same state root)"

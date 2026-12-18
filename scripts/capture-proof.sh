@@ -40,14 +40,16 @@ else
   [ -n "${CLOUD_RPC:-}" ] || { set -a; . .local/cloud.env; set +a; export CLOUD_RPC; . scripts/lib.sh; }
   . scripts/azure-env.sh
   { echo "# cloud RPC: <public Container Apps FQDN, redacted>"; peers_log; } | sed -E "s#https://[a-z0-9.-]+azurecontainerapps.io#<rpc>#g" > "$L/cloud-peers.txt"
-  bash scripts/drill-finality.sh 200 2>&1 | tee "$T/cloud-integration-finality.txt" | tail -1
-  cp "$T/cloud-integration-finality.txt" "$L/cloud-finality.txt"
+  if [ "${SKIP_FINALITY:-}" != 1 ]; then
+    bash scripts/drill-finality.sh 200 2>&1 | tee "$T/cloud-integration-finality.txt" | tail -1
+    cp "$T/cloud-integration-finality.txt" "$L/cloud-finality.txt"
+  fi
   bash scripts/drill-node-crash.sh 2>&1 | tee "$L/cloud-crash-drill.txt" | tail -1
   set -a; . .local/contracts.env; set +a
   CHAIN_RPC=$CLOUD_RPC VAULT_NAIVE=$VAULT_NAIVE VAULT_OPTIMIZED=$VAULT_OPTIMIZED tools sh -c \
     'FOUNDRY_CACHE_PATH=/tmp/c FOUNDRY_OUT=/tmp/o forge test --match-contract ChainForkTest -vv 2>&1' \
     | grep -vE '^\s+(│|╰|=)|warning\[|help:|^ *[0-9]+ \|' | sed -E "s#https://[a-z0-9.-]+azurecontainerapps.io#<rpc>#g" > "$T/cloud-forge-fork.txt"
-  bash scripts/snapshot.sh 2>&1 | sed -E "s#https://[a-z0-9.-]+azurecontainerapps.io#<rpc>#g" > "$L/cloud-snapshot.txt"
+  bash scripts/snapshot.sh 2>&1 | grep -vE '^(WARNING|There are no|It is recommended|You also can|For more information|In addition|Alive)|^\s*$' | sed -E "s#https://[a-z0-9.-]+azurecontainerapps.io#<rpc>#g" > "$L/cloud-snapshot.txt"
   {
     echo "# terraform output"; tf output | sed -E "s#https://[a-z0-9.-]+azurecontainerapps.io#https://<redacted>.azurecontainerapps.io#g"
     echo; echo "# az resource list -g $RG"
@@ -60,10 +62,14 @@ else
   log "Log Analytics: node logs (ContainerAppConsoleLogs, ingestion lags a few minutes)"
   WS=$(az monitor log-analytics workspace show --subscription "$SUB" -g "$RG" -n "$(tf output -raw log_analytics_workspace)" --query customerId -o tsv)
   Q="ContainerAppConsoleLogs_CL | where Log_s has 'caught up from peer' or Log_s has 'proposer timeout' or Log_s has 'node started' | project TimeGenerated, ContainerAppName_s, Log_s | order by TimeGenerated desc | take 20"
+  # Query API through `az rest` (the `log-analytics` CLI extension is not installed).
+  body=$(printf '{"query": "%s"}' "$Q")
   for _ in $(seq 12); do
-    az monitor log-analytics query --subscription "$SUB" -w "$WS" --analytics-query "$Q" -o table > "$L/cloud-log-analytics.txt" 2>&1 && grep -q 'caught up' "$L/cloud-log-analytics.txt" && break
+    az rest --method post --resource https://api.loganalytics.io --url "https://api.loganalytics.io/v1/workspaces/$WS/query" \
+      --body "$body" --query "tables[0].rows" -o tsv > "$L/cloud-log-analytics.txt" 2>&1 && grep -q 'caught up' "$L/cloud-log-analytics.txt" && break
     sleep 30
   done
+  sed -i '1i # Log Analytics (ContainerAppConsoleLogs_CL): TimeGenerated, app, node log line' "$L/cloud-log-analytics.txt"
   GRAFANA=$(grep GRAFANA_URL .local/cloud.env | cut -d= -f2-)
   cat > .local/shots.json <<JSON
 [

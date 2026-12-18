@@ -94,6 +94,7 @@ resource "azurerm_container_app_environment" "env" {
   name                       = "cae-evmlab"
   resource_group_name        = azurerm_resource_group.rg.name
   location                   = azurerm_resource_group.rg.location
+  logs_destination           = "log-analytics"
   log_analytics_workspace_id = azurerm_log_analytics_workspace.law.id
   infrastructure_subnet_id   = azurerm_subnet.aca.id
   workload_profile {

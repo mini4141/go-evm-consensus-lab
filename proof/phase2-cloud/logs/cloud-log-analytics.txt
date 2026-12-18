@@ -1,0 +1,21 @@
+# Log Analytics (ContainerAppConsoleLogs_CL): TimeGenerated, app, node log line
+2026-12-18T16:55:35.5893912Z	node4	{"time":"2026-12-18T16:55:34.056136357Z","level":"INFO","msg":"caught up from peer","node":4,"peer":1,"blocks":662,"height":662,"state_root":"0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68","took_ms":2939}
+2026-12-18T16:55:31.5288487Z	node4	{"time":"2026-12-18T16:55:29.989941907Z","level":"INFO","msg":"node started","node":4,"chain_id":424242,"validators":5,"k":3,"alpha":2,"beta":5,"rpc":":8545","height":0}
+2026-12-18T16:55:29.4395707Z	node2	{"time":"2026-12-18T16:55:28.533308451Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":658,"round":1}
+2026-12-18T16:55:29.3026381Z	node5	{"time":"2026-12-18T16:55:28.554506511Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":658,"round":1}
+2026-12-18T16:55:20.4389785Z	node2	{"time":"2026-12-18T16:55:19.133596358Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":653,"round":1}
+2026-12-18T16:55:20.4241353Z	node5	{"time":"2026-12-18T16:55:19.154183721Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":653,"round":1}
+2026-12-18T16:55:10.3894937Z	node2	{"time":"2026-12-18T16:55:09.734088564Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":648,"round":1}
+2026-12-18T16:55:10.3719929Z	node5	{"time":"2026-12-18T16:55:09.754297414Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":648,"round":1}
+2026-12-18T16:55:01.5149062Z	node2	{"time":"2026-12-18T16:55:00.333742972Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":643,"round":1}
+2026-12-18T16:55:01.4520198Z	node5	{"time":"2026-12-18T16:55:00.354231738Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":643,"round":1}
+2026-12-18T16:54:52.3244588Z	node2	{"time":"2026-12-18T16:54:50.933550179Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":638,"round":1}
+2026-12-18T16:54:52.3088947Z	node5	{"time":"2026-12-18T16:54:50.954531055Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":638,"round":1}
+2026-12-18T16:54:42.4966292Z	node2	{"time":"2026-12-18T16:54:41.533906186Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":633,"round":1}
+2026-12-18T16:54:42.4263108Z	node5	{"time":"2026-12-18T16:54:41.554038888Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":633,"round":1}
+2026-12-18T16:54:33.4202902Z	node2	{"time":"2026-12-18T16:54:32.133564262Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":628,"round":1}
+2026-12-18T16:54:33.409167Z	node5	{"time":"2026-12-18T16:54:32.154265306Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":628,"round":1}
+2026-12-18T16:54:23.3763777Z	node2	{"time":"2026-12-18T16:54:22.734177698Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":623,"round":1}
+2026-12-18T16:54:23.3607518Z	node5	{"time":"2026-12-18T16:54:22.754327628Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":623,"round":1}
+2026-12-18T16:54:14.3915513Z	node2	{"time":"2026-12-18T16:54:13.333633535Z","level":"INFO","msg":"proposer timeout, next round","node":2,"height":618,"round":1}
+2026-12-18T16:54:14.344678Z	node5	{"time":"2026-12-18T16:54:13.354246552Z","level":"INFO","msg":"proposer timeout, next round","node":5,"height":618,"round":1}

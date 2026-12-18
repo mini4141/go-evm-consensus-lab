@@ -1,0 +1,19 @@
+# cloud RPC: <public Container Apps FQDN, redacted>
+# /status of every node (peers = connected validator peers over libp2p)
+{"gossipPeers":4,"hash":"0x950990b70f5bdc2ef7b5132684c5f82150b788b0c728ffdeeb19795ab153346c","height":549,"node":1,"peers":4,"stateRoot":"0x5819956b6cdccdfd169926a2f0a496492c0680408bced7dfe692b05019bda2b8"}
+
+{"gossipPeers":4,"hash":"0x950990b70f5bdc2ef7b5132684c5f82150b788b0c728ffdeeb19795ab153346c","height":549,"node":2,"peers":4,"stateRoot":"0x5819956b6cdccdfd169926a2f0a496492c0680408bced7dfe692b05019bda2b8"}
+
+{"gossipPeers":4,"hash":"0xeeee9ec9e64499ad5945887647f73774291421fd5b5644517e5536c3508e052b","height":550,"node":3,"peers":4,"stateRoot":"0x5819956b6cdccdfd169926a2f0a496492c0680408bced7dfe692b05019bda2b8"}
+
+{"gossipPeers":4,"hash":"0xeeee9ec9e64499ad5945887647f73774291421fd5b5644517e5536c3508e052b","height":550,"node":4,"peers":4,"stateRoot":"0x5819956b6cdccdfd169926a2f0a496492c0680408bced7dfe692b05019bda2b8"}
+
+{"gossipPeers":4,"hash":"0xeeee9ec9e64499ad5945887647f73774291421fd5b5644517e5536c3508e052b","height":550,"node":5,"peers":4,"stateRoot":"0x5819956b6cdccdfd169926a2f0a496492c0680408bced7dfe692b05019bda2b8"}
+
+
+# metrics: peers per node
+node1 peers=4
+node2 peers=4
+node3 peers=4
+node4 peers=4
+node5 peers=4

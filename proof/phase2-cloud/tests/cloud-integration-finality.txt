@@ -1,0 +1,24 @@
+== finality drill: 200 transfers, finality target 5000 ms
+sender 0x1aeeDF3Fb0dC7020c3BD8911C2B9Bac2351A572C, starting nonce 10, 200 transfers via https://rpc.ashymushroom-1bc03067.southeastasia.azurecontainerapps.io
+submitted 200 txs in 72955 ms
+tx 0 0xed466cdebc58c14056b7477381d1f62100871db67d1a6c50ee6f1b276fca46f8 block 158 status true
+tx 1 0x9eae76d6d4d7661e84397d38b782a456f97164d953c3c8524b840a42821db0d6 block 158 status true
+tx 2 0xc33dd49b9cac9bedce646eb67683c49132bd1ab22b6c73ad9efcdbeab71c9562 block 158 status true
+tx 198 0xf68b10501a07a1e50211774c21356af46aa7804071f4632a4d077c61d0d87b22 block 214 status true
+tx 199 0x7a051697c53cabdcc9b20a86259ee93925d376c3bca262ea79d1aa2fe6585924 block 214 status true
+receipts: 200/200 successful (receipt checks took 123372 ms)
+heads: node1=313 node2=313 node3=314 node4=314 node5=314 -> comparing at height 313
+  node1 height 313 hash 0xdeb3170226812f7a17c07b60c9fdcaaaca26647f1746c108b37f918b4f6d9e32 stateRoot 0xdc6fa7d9e0a335cf599f69a708a16697c5818d0548023a42dac1a403c7d90296
+  node2 height 313 hash 0xdeb3170226812f7a17c07b60c9fdcaaaca26647f1746c108b37f918b4f6d9e32 stateRoot 0xdc6fa7d9e0a335cf599f69a708a16697c5818d0548023a42dac1a403c7d90296
+  node3 height 313 hash 0xdeb3170226812f7a17c07b60c9fdcaaaca26647f1746c108b37f918b4f6d9e32 stateRoot 0xdc6fa7d9e0a335cf599f69a708a16697c5818d0548023a42dac1a403c7d90296
+  node4 height 313 hash 0xdeb3170226812f7a17c07b60c9fdcaaaca26647f1746c108b37f918b4f6d9e32 stateRoot 0xdc6fa7d9e0a335cf599f69a708a16697c5818d0548023a42dac1a403c7d90296
+  node5 height 313 hash 0xdeb3170226812f7a17c07b60c9fdcaaaca26647f1746c108b37f918b4f6d9e32 stateRoot 0xdc6fa7d9e0a335cf599f69a708a16697c5818d0548023a42dac1a403c7d90296
+  => identical on nodes 1 2 3 4 5
+blocks finalised during the drill: 161
+finality per node (last block ms, histogram count/sum):
+  node1 last=253ms mean=243ms over 317 blocks
+  node2 last=227ms mean=237ms over 313 blocks
+  node3 last=254ms mean=240ms over 313 blocks
+  node4 last=230ms mean=236ms over 319 blocks
+  node5 last=249ms mean=246ms over 320 blocks
+RESULT: PASS (identical roots, mean finality within 5000 ms)

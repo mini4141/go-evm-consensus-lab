@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window start: (written when the first cloud resource is created)
+Cloud window start: 2026-12-18T16:28:07Z (first resource created by scripts/deploy.sh; limit 2 h)
 
 ## Baseline (operation 4, 2026-12-18)
 
@@ -38,8 +38,10 @@ Phase 1 done 2026-12-18: all 9 layers green (`proof/phase1-local/tests/summary.t
 
 ## Phase 2: Cloud, Azure (SPECS §10)
 
-- [ ] `screenshots/01-cloud-grafana-finality.png`
-- [ ] `logs/cloud-finality.txt`, `logs/cloud-crash-drill.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-grafana-finality.png`
+- [x] `logs/cloud-finality.txt`, `logs/cloud-crash-drill.txt`, `resources.txt`
+
+Phase 2 done: cloud finality drill PASS (mean 236-246 ms), crash drill PASS (node4 revision off, 37 turns taken over, then 662 blocks synced from peers), fork test PASS, snapshot in Blob, Log Analytics query.
 
 ## Phase 3: Destroy (SPECS §11)
 

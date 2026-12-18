@@ -1,0 +1,29 @@
+== crash drill
+node4 stopped at 16:52:20
+sender 0x1aeeDF3Fb0dC7020c3BD8911C2B9Bac2351A572C, starting nonce 310, 100 transfers via https://rpc.ashymushroom-1bc03067.southeastasia.azurecontainerapps.io
+submitted 100 txs in 54423 ms
+tx 0 0xe54d32453c5bd23284099c89b72eea9391b4623f7d3c650b0e2b75e106019d99 block 563 status true
+tx 1 0xc1b0d0c33234ff9cfb1c51ed30ca1ff7c1d7041c949a08e7f5f1ad4cb27e0392 block 563 status true
+tx 2 0x55e2773493becee03494ce99c5a1e139692036f0a09e6f453e6712f7e1c0410f block 563 status true
+tx 98 0xd4acf7945a2ce7bad2f7f2dbd50b5a2ed36bd2ad92fe5ca3b59dff4e9e638554 block 591 status true
+tx 99 0x6e31bcca766116968491f2abd5aed797c54ba35badee26639a26735ef1c5fda5 block 592 status true
+receipts: 100/100 successful (receipt checks took 97567 ms)
+heads: node1=646 node2=646 node3=646 node5=647 -> comparing at height 646
+  node1 height 646 hash 0xb82d7d4d8dcccd4f4120fd5b8898440b774cf86ecb965bf7e7d93030d2a300fa stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node2 height 646 hash 0xb82d7d4d8dcccd4f4120fd5b8898440b774cf86ecb965bf7e7d93030d2a300fa stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node3 height 646 hash 0xb82d7d4d8dcccd4f4120fd5b8898440b774cf86ecb965bf7e7d93030d2a300fa stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node5 height 646 hash 0xb82d7d4d8dcccd4f4120fd5b8898440b774cf86ecb965bf7e7d93030d2a300fa stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  => identical on nodes 1 2 3 5
+proposer timeouts while node4 was down (its turns, taken over by the round-1 proposer): 37
+peers seen by node1 with node4 down: 3
+node4 restarted at 16:55:15
+heads: node1=674 node2=675 node3=675 node4=675 node5=676 -> comparing at height 674
+  node1 height 674 hash 0xff8d2314a425b41b1efc69c11cf3941462348b50cfd982f623cecc525cc2cdd1 stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node2 height 674 hash 0xff8d2314a425b41b1efc69c11cf3941462348b50cfd982f623cecc525cc2cdd1 stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node3 height 674 hash 0xff8d2314a425b41b1efc69c11cf3941462348b50cfd982f623cecc525cc2cdd1 stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node4 height 674 hash 0xff8d2314a425b41b1efc69c11cf3941462348b50cfd982f623cecc525cc2cdd1 stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  node5 height 674 hash 0xff8d2314a425b41b1efc69c11cf3941462348b50cfd982f623cecc525cc2cdd1 stateRoot 0xaa652ec8a005ed808ebfe877694df1eb9b8cc7137049eb2118390294faff4e68
+  => identical on nodes 1 2 3 4 5
+node4 log after restart:
+node4 metrics: height=679 synced_blocks_total=662 peers=4
+RESULT: PASS (finality continued with node4 down; node4 caught up to the same state root)

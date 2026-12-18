@@ -1,0 +1,36 @@
+# terraform output
+acr_login_server = "acrevmlabf445a5.azurecr.io"
+acr_name = "acrevmlabf445a5"
+environment = "cae-evmlab"
+grafana_url = "https://<redacted>.azurecontainerapps.io"
+log_analytics_workspace = "law-evmlab-f445a5"
+resource_group = "rg-go-evm-consensus-lab"
+rpc_url = "https://<redacted>.azurecontainerapps.io"
+storage_account = "stevmlabf445a5"
+
+# az resource list -g rg-go-evm-consensus-lab
+Name               Location
+-----------------  -------------
+acrevmlabf445a5    southeastasia
+stevmlabf445a5     southeastasia
+vnet-evmlab        southeastasia
+law-evmlab-f445a5  southeastasia
+cae-evmlab         southeastasia
+node2              southeastasia
+node3              southeastasia
+grafana            southeastasia
+node1              southeastasia
+node5              southeastasia
+node4              southeastasia
+rpc                southeastasia
+prometheus         southeastasia
+
+# container apps: ingress and additional TCP port mappings
+{"app":"node2","cpu":0.5,"external":false,"memory":"1Gi","targetPort":8545,"tcp":[{"exposedPort":4002,"external":false,"targetPort":4001}]}
+{"app":"node3","cpu":0.5,"external":false,"memory":"1Gi","targetPort":8545,"tcp":[{"exposedPort":4003,"external":false,"targetPort":4001}]}
+{"app":"grafana","cpu":0.25,"external":true,"memory":"0.5Gi","targetPort":3000,"tcp":null}
+{"app":"node1","cpu":0.5,"external":false,"memory":"1Gi","targetPort":8545,"tcp":[{"exposedPort":4001,"external":false,"targetPort":4001}]}
+{"app":"node5","cpu":0.5,"external":false,"memory":"1Gi","targetPort":8545,"tcp":[{"exposedPort":4005,"external":false,"targetPort":4001}]}
+{"app":"node4","cpu":0.5,"external":false,"memory":"1Gi","targetPort":8545,"tcp":[{"exposedPort":4004,"external":false,"targetPort":4001}]}
+{"app":"rpc","cpu":0.25,"external":true,"memory":"0.5Gi","targetPort":8080,"tcp":null}
+{"app":"prometheus","cpu":0.25,"external":false,"memory":"0.5Gi","targetPort":9090,"tcp":null}
