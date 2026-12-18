@@ -45,9 +45,11 @@ Phase 2 done: cloud finality drill PASS (mean 236-246 ms), crash drill PASS (nod
 
 ## Phase 3: Destroy (SPECS §11)
 
-- [ ] `destroy.sh` scales apps to 0, empties ACR and the snapshot container, deletes the resource group
-- [ ] `verify-destroyed.sh` exits 0 -> `proof/phase3-destroy/verify-destroyed.txt`
+- [x] `destroy.sh` scales apps to 0, empties ACR and the snapshot container, deletes the resource group
+- [x] `verify-destroyed.sh` exits 0 -> `proof/phase3-destroy/verify-destroyed.txt`
+
+Phase 3 done: destroy finished 2026-12-18T17:33:05Z (cloud window 65 min), `verify-destroyed.sh` exit 0.
 
 ## Phase 4: Write-up
 
-- [ ] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, `docs/AI_USAGE.md`
+- [x] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, `docs/AI_USAGE.md`

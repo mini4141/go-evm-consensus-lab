@@ -1,0 +1,12 @@
+verify-destroyed @ 2026-12-18T17:37:48Z (subscription redacted, region southeastasia)
+OK    resource group rg-go-evm-consensus-lab exists
+OK    Container Apps environments cae-evmlab
+OK    Container Apps in rg-go-evm-consensus-lab
+OK    virtual networks vnet-evmlab
+OK    container registries acrevmlab*
+OK    storage accounts stevmlab*
+OK    Log Analytics workspaces law-evmlab-*
+OK    managed environment infrastructure groups ME_cae-evmlab*
+--- tag query (Project=go-evm-consensus-lab)
+OK    no tagged resources
+RESULT: nothing billable remains
