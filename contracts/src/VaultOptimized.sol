@@ -124,7 +124,13 @@ contract VaultOptimized is IVault {
             mstore(add(m, 0x44), amount)
             ok := call(gas(), token, 0, m, 0x64, 0x00, 0x20)
             // success and (no return data, with code at token) or (returned true)
-            ok := and(ok, or(and(iszero(returndatasize()), gt(extcodesize(token), 0)), and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))))
+            ok := and(
+                ok,
+                or(
+                    and(iszero(returndatasize()), gt(extcodesize(token), 0)),
+                    and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))
+                )
+            )
         }
         if (!ok) revert TransferFailed();
     }

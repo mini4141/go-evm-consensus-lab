@@ -19,7 +19,9 @@ contract VaultTest is Test {
     function setUp() public {
         token = new TestToken();
         bool naive = keccak256(bytes(vm.envOr("VAULT_IMPL", string("optimized")))) == keccak256("naive");
-        vault = naive ? IVault(address(new Vault(IERC20(address(token))))) : IVault(address(new VaultOptimized(IERC20(address(token)))));
+        vault = naive
+            ? IVault(address(new Vault(IERC20(address(token)))))
+            : IVault(address(new VaultOptimized(IERC20(address(token)))));
         for (uint256 i; i < 2; i++) {
             address u = i == 0 ? alice : bob;
             token.mint(u, 1e30);

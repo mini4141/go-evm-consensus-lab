@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Shared helpers for every script: run from the repo root, strict mode, tools image, RPC helpers.
+# shellcheck disable=SC2034  # variables are used by the scripts that source this file
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
