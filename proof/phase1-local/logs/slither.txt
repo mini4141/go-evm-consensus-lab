@@ -1,0 +1,6 @@
+INFO:Slither:. analyzed (16 contracts with 64 detectors), 0 result(s) found
+exit=0
+--- informational and low (not failing):
+Detector: assembly
+VaultOptimized._pull(address,uint256) (src/VaultOptimized.sol#116-136) uses assembly
+INFO:Slither:. analyzed (16 contracts with 102 detectors), 1 result(s) found

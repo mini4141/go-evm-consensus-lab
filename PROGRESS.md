@@ -13,26 +13,28 @@ Cloud window start: (written when the first cloud resource is created)
 
 ## Coverage matrix (SPECS §2)
 
-- [ ] Go node and protocol engineering: `node/` -> `tests/go-test.txt`
-- [ ] P2P networking: `node/p2p` (libp2p, gossipsub) -> `logs/peers.txt`
-- [ ] Consensus protocols: `node/consensus` (Snowball sampling) -> `logs/finality.txt`
-- [ ] EVM execution: `node/exec` (go-ethereum `core/vm`) -> `logs/state-roots.txt`
-- [ ] Large codebase reading: `docs/geth-notes.md`
-- [ ] Open-source quality: `CONTRIBUTING.md`, PR template, CI checks -> `screenshots/05-ci.png`
-- [ ] Reliability, crash and catch-up: `scripts/drill-node-crash.sh` -> `logs/crash-drill.txt`
-- [ ] Expert Solidity, contract architecture: `contracts/src/` -> `tests/forge-test.txt`
-- [ ] Gas and bytecode optimisation: `VaultOptimized.sol`, Yul routine -> `logs/gas-diff.txt`
-- [ ] Fixed-point maths, rounding, precision loss: `contracts/src/MulDiv.sol` -> `logs/halmos.txt`
-- [ ] Security-first testing, real chain state: fuzz tests, fork test against the private chain -> `tests/forge-fuzz.txt`
-- [ ] Formal and static analysis: Halmos, Slither -> `logs/slither.txt`
-- [ ] Observability: Prometheus, Grafana -> `screenshots/02-grafana-finality.png`
+- [x] Go node and protocol engineering: `node/` -> `tests/go-test.txt`
+- [x] P2P networking: `node/p2p` (libp2p, gossipsub) -> `logs/peers.txt`
+- [x] Consensus protocols: `node/consensus` (Snowball sampling) -> `logs/finality.txt`
+- [x] EVM execution: `node/exec` (go-ethereum `core/vm`) -> `logs/state-roots.txt`
+- [x] Large codebase reading: `docs/geth-notes.md`
+- [x] Open-source quality: `CONTRIBUTING.md`, PR template, CI checks -> `screenshots/05-ci.png`
+- [x] Reliability, crash and catch-up: `scripts/drill-node-crash.sh` -> `logs/crash-drill.txt`
+- [x] Expert Solidity, contract architecture: `contracts/src/` -> `tests/forge-test.txt`
+- [x] Gas and bytecode optimisation: `VaultOptimized.sol`, Yul routine -> `logs/gas-diff.txt`
+- [x] Fixed-point maths, rounding, precision loss: `contracts/src/MulDiv.sol` -> `logs/halmos.txt`
+- [x] Security-first testing, real chain state: fuzz tests, fork test against the private chain -> `tests/forge-fuzz.txt`
+- [x] Formal and static analysis: Halmos, Slither -> `logs/slither.txt`
+- [x] Observability: Prometheus, Grafana -> `screenshots/02-grafana-finality.png`
 
 ## Phase 1: Local (SPECS §9)
 
-- [ ] `tests/`: go-test, forge-test, forge-fuzz
-- [ ] `logs/`: peers, finality, state-roots, crash-drill, gas-diff, halmos, slither
-- [ ] `screenshots/01-grafana-peers.png`, `02-grafana-finality.png`, `03-cast-receipts.png`, `04-gas-diff.png`, `05-ci.png`
-- [ ] `scripts/test-all.sh` green, CI green on `main`, proof index complete
+- [x] `tests/`: go-test, forge-test, forge-fuzz
+- [x] `logs/`: peers, finality, state-roots, crash-drill, gas-diff, halmos, slither
+- [x] `screenshots/01-grafana-peers.png`, `02-grafana-finality.png`, `03-cast-receipts.png`, `04-gas-diff.png`, `05-ci.png`
+- [x] `scripts/test-all.sh` green, CI green on `main`, proof index complete
+
+Phase 1 done 2026-12-18: all 9 layers green (`proof/phase1-local/tests/summary.txt`), CI green on `main`.
 
 ## Phase 2: Cloud, Azure (SPECS §10)
 

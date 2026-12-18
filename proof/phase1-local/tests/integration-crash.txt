@@ -1,0 +1,39 @@
+== crash drill
+ Container evmlab-node4-1 Stopping 
+ Container evmlab-node4-1 Stopped 
+node4 stopped at 16:25:49
+sender 0x1aeeDF3Fb0dC7020c3BD8911C2B9Bac2351A572C, starting nonce 1010, 100 transfers via http://node1:8545
+submitted 100 txs in 17378 ms
+tx 0 0xa88c3ff59d1953be08bb728478175e8afd45f08a5519518b02c590bcad3d3401 block 1997 status true
+tx 1 0x60d2b3a60fc877c0b7b82196bccc843a99acbec46dfb9bcff8637829f92060a5 block 1998 status true
+tx 2 0x7510abd6ce8a166f4b39f6e63412b8a8a666825f4ce79a2d50710614201b61db block 1998 status true
+tx 98 0xd028ece41df87dc14794c8f87c0e24d274d63fa9be8259336af57867551766e9 block 2006 status true
+tx 99 0x25ef4196cca951814eba97a8ac5e5661e62b560e6e5e1ab599e21247740f7dca block 2006 status true
+receipts: 100/100 successful (receipt checks took 20834 ms)
+heads: node1=2017 node2=2017 node3=2017 node5=2017 -> comparing at height 2017
+  node1 height 2017 hash 0x1a9179ed5cc3bc997d5e4471647e45f39d6ea30acf763a900fe40d49cbdc594c stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node2 height 2017 hash 0x1a9179ed5cc3bc997d5e4471647e45f39d6ea30acf763a900fe40d49cbdc594c stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node3 height 2017 hash 0x1a9179ed5cc3bc997d5e4471647e45f39d6ea30acf763a900fe40d49cbdc594c stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node5 height 2017 hash 0x1a9179ed5cc3bc997d5e4471647e45f39d6ea30acf763a900fe40d49cbdc594c stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  => identical on nodes 1 2 3 5
+proposer timeouts while node4 was down (its turns, taken over by the round-1 proposer): 15
+{"time":"2026-12-18T16:26:24.945084799Z","level":"INFO","msg":"proposed","node":5,"height":2013,"round":1,"hash":"0x593f21aeebf8fca1fc5e0da4cc67748dd8d558384da4e4005bedf12c4bf8f705","txs":0}
+{"time":"2026-12-18T16:26:34.39433066Z","level":"INFO","msg":"proposed","node":5,"height":2018,"round":1,"hash":"0x3ec79d3db54244a1dc2c910c542e17ef8acfaecbfa78c2c786d5dc7201ae1b67","txs":0}
+peers seen by node1 with node4 down: 3
+ Container evmlab-node4-1 Starting 
+ Container evmlab-node4-1 Started 
+node4 restarted at 16:26:38
+heads: node1=2025 node2=2025 node3=2025 node4=2025 node5=2025 -> comparing at height 2025
+  node1 height 2025 hash 0x278cdafe93817da8308a3f41e4557b743bd5996196933aba789fee2f3dc7a97e stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node2 height 2025 hash 0x278cdafe93817da8308a3f41e4557b743bd5996196933aba789fee2f3dc7a97e stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node3 height 2025 hash 0x278cdafe93817da8308a3f41e4557b743bd5996196933aba789fee2f3dc7a97e stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node4 height 2025 hash 0x278cdafe93817da8308a3f41e4557b743bd5996196933aba789fee2f3dc7a97e stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  node5 height 2025 hash 0x278cdafe93817da8308a3f41e4557b743bd5996196933aba789fee2f3dc7a97e stateRoot 0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8
+  => identical on nodes 1 2 3 4 5
+node4 log after restart:
+{"time":"2026-12-18T16:26:38.995765698Z","level":"INFO","msg":"replayed local chain","node":4,"height":1994,"state_root":"0x6cbd86b2aa2c55804428ac9119439f86cb39ee99d50d0e8cec00fa479850f27e"}
+{"time":"2026-12-18T16:26:39.004790997Z","level":"INFO","msg":"node started","node":4,"chain_id":424242,"validators":5,"k":3,"alpha":2,"beta":5,"rpc":":8545","height":1994}
+{"time":"2026-12-18T16:26:39.720701522Z","level":"INFO","msg":"caught up from peer","node":4,"peer":3,"blocks":27,"height":2021,"state_root":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8","took_ms":166}
+{"time":"2026-12-18T16:26:43.864104718Z","level":"INFO","msg":"caught up from peer","node":4,"peer":5,"blocks":1,"height":2022,"state_root":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8","took_ms":17}
+node4 metrics: height=2028 synced_blocks_total=28 peers=4
+RESULT: PASS (finality continued with node4 down; node4 caught up to the same state root)

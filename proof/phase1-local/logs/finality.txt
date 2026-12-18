@@ -1,0 +1,24 @@
+== finality drill: 200 transfers, finality target 5000 ms
+sender 0x1aeeDF3Fb0dC7020c3BD8911C2B9Bac2351A572C, starting nonce 810, 200 transfers via http://node1:8545
+submitted 200 txs in 33593 ms
+tx 0 0x22552f915b94fcde00b9406dda34fb11fde083c8f4ebf3ca3928a6bd4e607c0b block 1929 status true
+tx 1 0x29514499c2afa53e9bde145326fca9a0e3461dfdaf6f27c50cdf3436c4cc996a block 1930 status true
+tx 2 0xc362c46007baf22f3bf98e4605c6df897be50e1c6adf065c12f9c565bbfff99a block 1930 status true
+tx 198 0x84847770d60c18995c64fa793f8ad5d89de4838cf2aa6b5ee5a47e6c7ecfaf46 block 1955 status true
+tx 199 0x222cb2ca84c65b1fbdb44af3b93eb789d397ec49e928e9b097806087887532eb block 1955 status true
+receipts: 200/200 successful (receipt checks took 39526 ms)
+heads: node1=1988 node2=1988 node3=1988 node4=1988 node5=1988 -> comparing at height 1988
+  node1 height 1988 hash 0x743548c6ac36a275ad260ff043326607f96a6e52c13c75400b0ff07e3545fe65 stateRoot 0x6cbd86b2aa2c55804428ac9119439f86cb39ee99d50d0e8cec00fa479850f27e
+  node2 height 1988 hash 0x743548c6ac36a275ad260ff043326607f96a6e52c13c75400b0ff07e3545fe65 stateRoot 0x6cbd86b2aa2c55804428ac9119439f86cb39ee99d50d0e8cec00fa479850f27e
+  node3 height 1988 hash 0x743548c6ac36a275ad260ff043326607f96a6e52c13c75400b0ff07e3545fe65 stateRoot 0x6cbd86b2aa2c55804428ac9119439f86cb39ee99d50d0e8cec00fa479850f27e
+  node4 height 1988 hash 0x743548c6ac36a275ad260ff043326607f96a6e52c13c75400b0ff07e3545fe65 stateRoot 0x6cbd86b2aa2c55804428ac9119439f86cb39ee99d50d0e8cec00fa479850f27e
+  node5 height 1988 hash 0x743548c6ac36a275ad260ff043326607f96a6e52c13c75400b0ff07e3545fe65 stateRoot 0x6cbd86b2aa2c55804428ac9119439f86cb39ee99d50d0e8cec00fa479850f27e
+  => identical on nodes 1 2 3 4 5
+blocks finalised during the drill: 64
+finality per node (last block ms, histogram count/sum):
+  node1 last=217ms mean=248ms over 209 blocks
+  node2 last=255ms mean=244ms over 209 blocks
+  node3 last=255ms mean=244ms over 210 blocks
+  node4 last=224ms mean=237ms over 194 blocks
+  node5 last=245ms mean=248ms over 210 blocks
+RESULT: PASS (identical roots, mean finality within 5000 ms)

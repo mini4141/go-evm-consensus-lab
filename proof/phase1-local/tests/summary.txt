@@ -1,0 +1,9 @@
+PASS  go unit tests (Go 1.23)
+PASS  forge unit tests
+PASS  forge fuzz (10,000 runs)
+PASS  gas snapshot diff
+PASS  halmos symbolic
+PASS  slither (no high findings)
+PASS  fork test against the running chain
+PASS  five-node finality drill
+PASS  five-node crash drill

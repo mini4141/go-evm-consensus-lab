@@ -1,0 +1,20 @@
+# forge snapshot --diff (baseline: Vault naive, current: VaultOptimized; same test names)
+↓ VaultTest::test_sharesOfMany() (gas: 3525169 → 3410760 | -114409 -3.245%)
+↓ VaultTest::test_depositAfterYield() (gas: 261978 → 233574 | -28404 -10.842%)
+↓ VaultTest::test_withdraw() (gas: 221441 → 194196 | -27245 -12.304%)
+↓ VaultTest::test_RevertWhen_withdrawMoreThanHeld() (gas: 160892 → 139021 | -21871 -13.594%)
+↓ VaultTest::test_previewMintRoundsUp() (gas: 199605 → 172015 | -27590 -13.822%)
+↓ VaultTest::test_deposit() (gas: 148314 → 126510 | -21804 -14.701%)
+--------------------------------------------------------------------------------
+Total tests: 6, ↑ 0, ↓ 6, ━ 0
+Overall gas change: -241323 (-5.342%)
+
+# side by side
+test                                            naive    optimized     saved
+test_RevertWhen_withdrawMoreThanHeld()         160892       139021     13.6%
+test_deposit()                                 148314       126510     14.7%
+test_depositAfterYield()                       261978       233574     10.8%
+test_previewMintRoundsUp()                     199605       172015     13.8%
+test_sharesOfMany()                           3525169      3410760      3.2%
+test_withdraw()                                221441       194196     12.3%
+TOTAL                                         4517399      4276076      5.3%

@@ -1,0 +1,20 @@
+go version go1.23.12 linux/amd64
+?   	github.com/mini4141/go-evm-consensus-lab/node/cmd/node	[no test files]
+?   	github.com/mini4141/go-evm-consensus-lab/node/metrics	[no test files]
+?   	github.com/mini4141/go-evm-consensus-lab/node/p2p	[no test files]
+?   	github.com/mini4141/go-evm-consensus-lab/node/rpc	[no test files]
+?   	github.com/mini4141/go-evm-consensus-lab/node/store	[no test files]
+=== RUN   TestSnowballDecidesAfterBetaConsecutivePolls
+--- PASS: TestSnowballDecidesAfterBetaConsecutivePolls (0.00s)
+=== RUN   TestProposerRoundRobin
+--- PASS: TestProposerRoundRobin (0.00s)
+PASS
+ok  	github.com/mini4141/go-evm-consensus-lab/node/consensus	0.020s
+=== RUN   TestBuildThenVerifyGivesSameBlockHash
+--- PASS: TestBuildThenVerifyGivesSameBlockHash (0.00s)
+PASS
+ok  	github.com/mini4141/go-evm-consensus-lab/node/exec	0.015s
+=== RUN   TestPendingIsNonceOrderedAndStopsAtGaps
+--- PASS: TestPendingIsNonceOrderedAndStopsAtGaps (0.00s)
+PASS
+ok  	github.com/mini4141/go-evm-consensus-lab/node/mempool	0.010s

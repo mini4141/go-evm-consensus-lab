@@ -1,0 +1,13 @@
+Compiling 38 files with Solc 0.8.39
+Solc 0.8.39 finished in 1.43s
+Compiler run successful!
+
+Ran 1 test for test/MulDiv.t.sol:MulDivTest
+[PASS] testFuzz_downNeverAboveExactUpNeverBelow(uint128,uint128,uint128) (runs: 10000, μ: 4895, ~: 4916)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 606.70ms (606.44ms CPU time)
+
+Ran 1 test for test/Vault.t.sol:VaultTest
+[PASS] testFuzz_roundTripNeverProfits(uint96,uint96,uint96) (runs: 10000, μ: 285752, ~: 310434)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 630.03ms (628.28ms CPU time)
+
+Ran 2 test suites in 634.28ms (1.24s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

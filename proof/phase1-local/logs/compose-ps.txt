@@ -1,0 +1,7 @@
+grafana	evmlab/grafana:dev	Up 4 minutes
+node1	evmlab/node:dev	Up 5 minutes (healthy)
+node2	evmlab/node:dev	Up 5 minutes (healthy)
+node3	evmlab/node:dev	Up 5 minutes (healthy)
+node4	evmlab/node:dev	Up 21 seconds (healthy)
+node5	evmlab/node:dev	Up 5 minutes (healthy)
+prometheus	sha256:9de12c8ee22fdde15ef0b4efb2350bf9b5f60ff48376d84dc44bf9d02bcbe158	Up 47 minutes

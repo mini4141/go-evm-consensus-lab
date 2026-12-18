@@ -1,0 +1,1 @@
+snapshot height=2034 file=chain-2034.rlp.gz bytes=213121 sha256=82ab8f7dfd85cd15341fa85d989a94d86066e8b2fd0c316b5224620543c03705

@@ -1,0 +1,22 @@
+Compiling 39 files with Solc 0.8.39
+Solc 0.8.39 finished in 2.47s
+Compiler run successful!
+
+Ran 1 test for test/MulDiv.t.sol:MulDivTest
+[PASS] test_roundingDirection() (gas: 1515)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 581.20µs (130.40µs CPU time)
+
+Ran 1 test for test/ChainFork.t.sol:ChainForkTest
+[SKIP] test_fork_vaultsHoldRealStateAndRoundDown() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 652.40µs (427.10µs CPU time)
+
+Ran 6 tests for test/Vault.t.sol:VaultTest
+[PASS] test_RevertWhen_withdrawMoreThanHeld() (gas: 139021)
+[PASS] test_deposit() (gas: 126510)
+[PASS] test_depositAfterYield() (gas: 233574)
+[PASS] test_previewMintRoundsUp() (gas: 172015)
+[PASS] test_sharesOfMany() (gas: 3410760)
+[PASS] test_withdraw() (gas: 194196)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 6.13ms (4.70ms CPU time)
+
+Ran 3 test suites in 24.35ms (7.37ms CPU time): 7 tests passed, 0 failed, 1 skipped (8 total tests)

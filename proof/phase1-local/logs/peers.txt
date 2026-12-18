@@ -1,0 +1,25 @@
+# /status of every node (peers = connected validator peers over libp2p)
+{"gossipPeers":4,"hash":"0xdeef93883dd1f98bc331eb12f2bfb912d113fda6ea6d2493862a04bb26abb406","height":2028,"node":1,"peers":4,"stateRoot":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8"}
+
+{"gossipPeers":4,"hash":"0xdeef93883dd1f98bc331eb12f2bfb912d113fda6ea6d2493862a04bb26abb406","height":2028,"node":2,"peers":4,"stateRoot":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8"}
+
+{"gossipPeers":4,"hash":"0xdeef93883dd1f98bc331eb12f2bfb912d113fda6ea6d2493862a04bb26abb406","height":2028,"node":3,"peers":4,"stateRoot":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8"}
+
+{"gossipPeers":4,"hash":"0xdeef93883dd1f98bc331eb12f2bfb912d113fda6ea6d2493862a04bb26abb406","height":2028,"node":4,"peers":4,"stateRoot":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8"}
+
+{"gossipPeers":4,"hash":"0xdeef93883dd1f98bc331eb12f2bfb912d113fda6ea6d2493862a04bb26abb406","height":2028,"node":5,"peers":4,"stateRoot":"0x2cbd920cc069007bcc5f2947aefd365b7b13e891a38a0d2e4a4db0af776ccea8"}
+
+
+# metrics: peers per node
+node1 peers=4
+node2 peers=4
+node3 peers=4
+node4 peers=4
+node5 peers=4
+
+# libp2p log lines (node1)
+{"time":"2026-12-18T16:21:08.08855353Z","level":"INFO","msg":"p2p up","node":1,"peer_id":"12D3KooWQKAhMrVV5qEKRfGoRNKQqy2cLAkgd8ZcLWjg4Q2mVV7T","port":4001,"static_peers":4,"mdns":true}
+{"time":"2026-12-18T16:21:08.101881532Z","level":"INFO","msg":"mdns peer connected","node":1,"peer":5}
+{"time":"2026-12-18T16:21:08.106967133Z","level":"INFO","msg":"mdns peer connected","node":1,"peer":2}
+{"time":"2026-12-18T16:21:08.107123433Z","level":"INFO","msg":"peer connected","node":1,"peer":2,"addr":"/dns4/node2/tcp/4001"}
+{"time":"2026-12-18T16:26:39.021363995Z","level":"INFO","msg":"mdns peer connected","node":1,"peer":4}

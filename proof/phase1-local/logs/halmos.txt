@@ -1,0 +1,22 @@
+Compiling 42 files with Solc 0.8.39
+Solc 0.8.39 finished in 3.87s
+Compiler run successful!
+   ╭▸ src/Vault.sol:42:9
+42 │         sharesOf[msg.sender] -= shares;
+   ╭▸ src/VaultOptimized.sol:57:9
+57 │         emit Deposit(msg.sender, assets, shares);
+   ╭▸ src/VaultOptimized.sol:69:30
+69 │             _totals = Totals(uint128(t.assets - assets), uint128(t.shares - shares));
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   ╭▸ src/VaultOptimized.sol:69:58
+69 │             _totals = Totals(uint128(t.assets - assets), uint128(t.shares - shares));
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   ╭▸ src/VaultOptimized.sol:80:9
+80 │         emit Yield(assets);
+    ╭▸ src/VaultOptimized.sol:101:25
+101 │         for (uint256 i; i < n;) {
+Running 3 tests for test/MulDiv.symbolic.t.sol:MulDivSymbolic
+[PASS] check_chargeNeverBelowPayout(uint128,uint128,uint256) (paths: 6, time: 0.06s, bounds: [])
+[PASS] check_divisionByZeroReverts(uint256,uint256) (paths: 1, time: 0.02s, bounds: [])
+[PASS] check_exactDivisionHasNoRoundingGap(uint128,uint128,uint256) (paths: 4, time: 0.04s, bounds: [])
+Symbolic test result: 3 passed; 0 failed; time: 0.12s
