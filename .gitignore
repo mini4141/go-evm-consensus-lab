@@ -1,0 +1,17 @@
+.local/
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+*.pem
+*.key
+node/bin/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+node_modules/
+test-results/
+playwright-report/
+__pycache__/
+crytic-export/
+scripts/shots/node_modules/

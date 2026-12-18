@@ -1,0 +1,66 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  node:
+    name: Go node (build, vet, unit tests)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: node
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache-dependency-path: node/go.sum
+      - run: go build ./...
+      - run: go vet ./...
+      - run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go test -count=1 -v ./...
+      - run: docker build -t evmlab/node:ci .
+
+  contracts:
+    name: Contracts (forge test, fuzz, gas diff, Halmos, Slither)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install halmos==0.3.3 slither-analyzer==0.11.6
+      - run: forge fmt --check
+      - run: forge test --no-match-test testFuzz -vv
+      - run: forge test --match-test testFuzz -vv
+        env:
+          FOUNDRY_FUZZ_RUNS: "10000"
+      - name: Gas snapshot diff (optimised vs naive, same tests)
+        run: |
+          VAULT_IMPL=naive forge snapshot --match-contract VaultTest --no-match-test testFuzz --snap /tmp/naive.snap
+          VAULT_IMPL=optimized forge snapshot --match-contract VaultTest --no-match-test testFuzz --diff /tmp/naive.snap | tee /tmp/diff.txt
+          grep -q '↑ 0' /tmp/diff.txt
+      - run: forge clean && halmos --match-contract '^MulDivSymbolic$'
+      - run: slither . --filter-paths "lib/|test/|script/" --exclude-informational --exclude-low --fail-high
+
+  lint:
+    name: Scripts and IaC
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -S warning scripts/*.sh scripts/in-tools/*.sh
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - run: terraform -chdir=infra fmt -check -recursive
+      - run: terraform -chdir=infra init -backend=false && terraform -chdir=infra validate
