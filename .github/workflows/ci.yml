@@ -48,7 +48,7 @@ jobs:
       - name: Gas snapshot diff (optimised vs naive, same tests)
         run: |
           VAULT_IMPL=naive forge snapshot --match-contract VaultTest --no-match-test testFuzz --snap /tmp/naive.snap
-          VAULT_IMPL=optimized forge snapshot --match-contract VaultTest --no-match-test testFuzz --diff /tmp/naive.snap | tee /tmp/diff.txt
+          VAULT_IMPL=optimized forge snapshot --match-contract VaultTest --no-match-test testFuzz --diff /tmp/naive.snap 2>&1 | tee /tmp/diff.txt
           grep -q '↑ 0' /tmp/diff.txt
       - run: forge clean && halmos --match-contract '^MulDivSymbolic$'
       - run: slither . --filter-paths "lib/|test/|script/" --exclude-informational --exclude-low --fail-high
