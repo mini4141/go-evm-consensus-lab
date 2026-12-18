@@ -53,3 +53,7 @@ Phase 3 done: destroy finished 2026-12-18T17:33:05Z (cloud window 65 min), `veri
 ## Phase 4: Write-up
 
 - [x] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, `docs/AI_USAGE.md`
+
+## Disk check
+
+- After cleanup and compaction (`docker_data.vhdx` 15.46 GB -> 7.33 GB): free 42.64 GB vs baseline 43.6 GB, within 2 GB: PASS. Docker back to baseline (3 images, 10 volumes, 0 B build cache).
